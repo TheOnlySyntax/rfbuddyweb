@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF Buddy · Sub-GHz pocket tool</title>
+<meta name="description" content="RF Buddy: a pocket Sub-GHz tool with a CC1101 radio, ESP32-C3, OLED, joystick and LiPo in a snap-fit case.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<img id="fallback" src="assets/hero.webp" alt="RF Buddy device" hidden>
+
+<header class="nav">
+  <a class="logo" href="#top">RF<span>Buddy</span></a>
+  <nav><a href="#try">Try it</a><a href="#inside">Inside</a><a href="#apps">Apps</a><a href="#features">Features</a><a href="#specs">Specs</a></nav>
+  <a class="btn small" href="#buy">Pre-order</a>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="top" class="hero" data-pose='{"x":0.055,"y":-0.004,"rx":1.22,"ry":-0.55,"rz":0.12,"s":1,"e":0,"o":1}'>
+  <div class="hero-copy">
+    <div class="eyebrow">Sub-GHz pocket tool</div>
+    <h1>RF<br><span>Buddy.</span></h1>
+    <p class="lead">Listen, capture and decode the 433&nbsp;MHz world. ESP32-C3 brain, CC1101 radio, OLED and a battery, in a case that fits your pocket.</p>
+    <div class="cta"><a class="btn" href="#buy">Pre-order</a><a class="btn ghost" href="#inside">See inside ↓</a></div>
+  </div>
+  <div class="scope" aria-hidden="true">
+    <div class="scope-tag">CH1 · OOK · <em>● REC</em></div>
+    <canvas id="scope"></canvas>
+    <div class="scope-read">
+      <div><b>433.920</b><i>MHz · CC1101</i></div>
+      <div><b>+20 dBm</b><i>PA + LNA</i></div>
+      <div><b>ESP32-C3</b><i>Wi-Fi + BLE</i></div>
+      <div><b>1000 mAh</b><i>LiPo · USB-C</i></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>READ</span><span>READ RAW</span><span>FREQUENCY ANALYZER</span><span>SIGNAL HUNTER</span><span>WEATHER STATION</span><span>TPMS</span><span>POCSAG</span><span>SUB-GHZ CHAT</span><span>WI-FI RECON</span><span>BLE SCANNER</span>
+  <span>READ</span><span>READ RAW</span><span>FREQUENCY ANALYZER</span><span>SIGNAL HUNTER</span><span>WEATHER STATION</span><span>TPMS</span><span>POCSAG</span><span>SUB-GHZ CHAT</span><span>WI-FI RECON</span><span>BLE SCANNER</span>
+</div></div>
+
+<!-- INSIDE: sticky exploded sequence -->
+<section id="inside" class="inside">
+  <div class="sticky">
+    <div class="inside-head reveal"><div class="eyebrow">02 — Inside</div><h2>Snap-fit.<br><span>No screws.</span></h2></div>
+    <div class="tag t1" data-n="01"><b>Joystick cap</b><i>Captive, can't fall out</i></div>
+    <div class="tag t2" data-n="02"><b>Printed lid</b><i>OLED window, slide switch pocket</i></div>
+    <div class="tag t3" data-n="03"><b>Custom PCB</b><i>Radio, MCU, charger on one board</i></div>
+    <div class="tag t4" data-n="04"><b>Bottom shell</b><i>Bay for a 1000 mAh LiPo</i></div>
+  </div>
+  <div class="marker" style="top:0" data-pose='{"x":0.025,"y":-0.012,"rx":0.95,"ry":-0.6,"rz":0.05,"s":0.95,"e":0,"o":1}'></div>
+  <div class="marker" style="top:45%" data-pose='{"x":0.02,"y":-0.014,"rx":0.72,"ry":-0.75,"rz":0.0,"s":0.82,"e":1,"o":1}'></div>
+  <div class="marker" style="top:90%" data-pose='{"x":0.02,"y":-0.014,"rx":0.62,"ry":0.25,"rz":0.0,"s":0.82,"e":1,"o":1}'></div>
+</section>
+
+<!-- PORTS -->
+<section id="ports" class="split right" data-pose='{"x":-0.07,"y":-0.004,"rx":1.35,"ry":1.0,"rz":0.0,"s":1.1,"e":0,"o":1}'>
+  <div class="copy reveal">
+    <div class="eyebrow">03 — I/O</div>
+    <h2>USB-C, microSD<br>&amp; SMA.</h2>
+    <p>Charge and flash over USB-C. Keep captures on a microSD card. Screw on any SMA antenna matched to your band.</p>
+    <ul class="ticks"><li>Native USB serial CLI</li><li>Push-push microSD slot</li><li>Edge-mount SMA</li></ul>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps" class="split" data-pose='{"x":0.06,"y":-0.008,"rx":1.5,"ry":-0.18,"rz":0.03,"s":1.35,"e":0,"o":1}'>
+  <div class="copy reveal">
+    <div class="eyebrow">04 — On device</div>
+    <h2>Read, replay<br>&amp; decode.</h2>
+    <p>Everything runs on the device. Pick an app with the joystick, no phone or laptop needed.</p>
+    <ol class="applist" id="applist">
+      <li data-ui="receiver">Read <i>decoded signals</i></li>
+      <li data-ui="read-raw">Read RAW <i>record &amp; save .sub</i></li>
+      <li data-ui="frequency-analyzer">Frequency Analyzer <i>find the channel</i></li>
+      <li data-ui="signal-hunter">Signal Hunter <i>auto-capture on RSSI</i></li>
+      <li data-ui="weather-station">Weather Station <i>sensor readings</i></li>
+      <li data-ui="tpms-sensors">TPMS <i>tire pressure sensors</i></li>
+      <li data-ui="pocsag-pager">POCSAG <i>pager inbox</i></li>
+      <li data-ui="sub-ghz-chat">Sub-GHz Chat <i>device to device</i></li>
+      <li data-ui="wifi-recon">Wi-Fi Recon <i>nearby APs</i></li>
+      <li data-ui="ble-scanner">BLE Scanner <i>advertisements</i></li>
+    </ol>
+  </div>
+</section>
+<div class="marker-out" data-pose='{"x":0.06,"y":0.06,"rx":1.5,"ry":-0.18,"rz":0.03,"s":1.2,"e":0,"o":0}'></div>
+
+<!-- LIVE FIRMWARE SIMULATOR -->
+<section id="try" class="try">
+  <div class="head reveal"><div class="eyebrow">01 — Try it</div><h2>The real firmware.<br><span>In your browser.</span></h2>
+    <p class="sub">This is the actual RF Buddy firmware compiled to WebAssembly. The radio is simulated: recorded signals from real remotes, weather stations and tire sensors play over the air, and the firmware's own decoders pick them up.</p></div>
+  <div id="sim" class="sim">
+    <div class="sim-device">
+      <div class="sim-ant"></div>
+      <div class="sim-body">
+        <div class="sim-screen"><canvas id="oled" width="128" height="64" aria-label="RF Buddy OLED screen"></canvas></div>
+        <div class="sim-led" title="RF activity"></div>
+        <div class="pad" aria-label="Joystick">
+          <button data-key="up" aria-label="Up">▲</button>
+          <button data-key="left" aria-label="Left">◀</button>
+          <button data-key="ok" class="ok" aria-label="OK (hold for Back)">OK</button>
+          <button data-key="right" aria-label="Right">▶</button>
+          <button data-key="down" aria-label="Down">▼</button>
+        </div>
+        <div class="sim-brand">RFBUDDY</div>
+      </div>
+      <p class="sim-status">Scroll here to boot the firmware</p>
+      <p class="sim-help">Arrows move · Enter = OK · hold OK = Back</p>
+    </div>
+    <div class="sim-side">
+      <div class="panel"><div class="ph">ON AIR <i>433.92 MHz</i></div><div id="airlog" class="log"></div></div>
+      <div class="panel"><div class="ph">SERIAL CLI <i>115200</i></div>
+        <div id="term" class="log term"></div>
+        <input id="termin" class="termin" placeholder="type a command, e.g. help" autocomplete="off" spellcheck="false">
+        <div class="chips"><button data-cmd="help">help</button><button data-cmd="status">status</button><button data-cmd="open read">open read</button><button data-cmd="open analyzer">open analyzer</button><button data-cmd="list">list</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section id="features" class="bento">
+  <article class="card chipcard reveal">
+    <div class="ct"><svg class="ico" viewBox="0 0 48 48"><path d="M4 30h6V14h6v16h4V14h4v16h6V14h4v16h10"/></svg><h3>Sees the signal.<br>Names the protocol.</h3>
+      <p>Raw pulses in, decoded remotes, weather sensors and tire sensors out.</p></div>
+    <svg class="traces" id="traces" viewBox="0 0 600 260" preserveAspectRatio="none"></svg>
+  </article>
+  <article class="card wide reveal">
+    <div class="gridbg"></div>
+    <div class="ct"><svg class="ico" viewBox="0 0 48 48"><path d="M24 26v16M18 42h12"/><circle cx="24" cy="22" r="3"/><path d="M16 14a11 11 0 0 0 0 16M32 14a11 11 0 0 1 0 16M10 9a18 18 0 0 0 0 26M38 9a18 18 0 0 1 0 26"/></svg>
+      <h3>CC1101 Radio, OLED,<br>Joystick, Battery<br>&amp; SMA Antenna</h3>
+      <p>433 MHz · 20 dBm PA/LNA · 128×64 OLED<br>1000 mAh LiPo · snap-fit 3D-printed case</p></div>
+    <img class="float" src="assets/hero_wide.webp" alt="RF Buddy with antenna, side view" loading="lazy">
+  </article>
+  <article class="card cli reveal">
+    <div class="ct"><svg class="ico" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M12 19l6 5-6 5M22 30h12"/></svg><h3>Serial CLI<br>&amp; Wi-Fi OTA</h3></div>
+    <pre><span>$</span> freq 433920000
+<em>&gt;&gt;</em> 433.920 MHz OOK
+<span>$</span> rx start
+<em>&gt;&gt;</em> Nexus-TH  21.4°C  -67dBm
+<span>$</span> raw save capture_01<b class="caret">_</b></pre>
+  </article>
+  <article class="card size reveal">
+    <div class="ct"><svg class="ico" viewBox="0 0 48 48"><path d="M8 40L40 8"/><path d="M8 30v10h10M40 18V8H30"/></svg><h3>Pocket size<br><small>(44.6 × 62.8 mm)</small></h3></div>
+    <img src="assets/front.webp" alt="RF Buddy front view" loading="lazy">
+  </article>
+  <article class="card screens reveal">
+    <div class="ct"><svg class="ico" viewBox="0 0 48 48"><rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><path d="M34 27v14M27 34h14"/></svg><h3>Pixel-perfect<br>UI</h3></div>
+    <div class="tiles" id="tiles"></div>
+  </article>
+  <article class="card portscard reveal">
+    <div class="ct"><svg class="ico" viewBox="0 0 48 48"><rect x="5" y="18" width="16" height="10" rx="5"/><path d="M27 15h10l4 4v14H27z"/><path d="M31 15v5M35 15v5"/></svg><h3>Print your<br>own case</h3></div>
+    <img src="assets/ports_bp.webp" alt="Blueprint render of RF Buddy ports" loading="lazy">
+  </article>
+</section>
+
+<!-- ANATOMY -->
+<section id="anatomy" class="anatomy">
+  <div class="head reveal"><div class="eyebrow">05 — Anatomy</div><h2>Every part has a job.</h2></div>
+  <img class="reveal" src="assets/anatomy.webp" alt="RF Buddy PCB top and bottom with labelled OLED, joystick, power switch, SMA, CC1101 E07 module, IP5306, LDO, ESP32-C3, USB-C, microSD and LiPo connector" loading="lazy">
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="specs">
+  <div class="head reveal"><div class="eyebrow">06 — Specs</div><h2>The numbers.</h2></div>
+  <dl class="spec-grid reveal">
+    <div><dt>MCU</dt><dd>ESP32-C3 SuperMini, RISC-V, Wi-Fi + BLE, native USB</dd></div>
+    <div><dt>Radio</dt><dd>E07-433M20S (CC1101 + PA/LNA), up to 20 dBm</dd></div>
+    <div><dt>Modulation</dt><dd>OOK / ASK, 2-FSK</dd></div>
+    <div><dt>Display</dt><dd>0.96" SSD1306 OLED, 128 × 64</dd></div>
+    <div><dt>Input</dt><dd>Joystick with push, slide power switch</dd></div>
+    <div><dt>Storage</dt><dd>microSD (push-push) + internal flash</dd></div>
+    <div><dt>Power</dt><dd>1000 mAh LiPo, IP5306 charger, USB-C</dd></div>
+    <div><dt>Antenna</dt><dd>SMA, edge-mounted</dd></div>
+    <div><dt>Case</dt><dd>44.6 × 62.8 × 21.9 mm, snap-fit, PETG</dd></div>
+    <div><dt>Firmware</dt><dd>Prebuilt image, serial CLI, OTA update</dd></div>
+  </dl>
+</section>
+
+<div class="marker-out" data-pose='{"x":0.05,"y":-0.03,"rx":1.1,"ry":-0.8,"rz":0.1,"s":0.95,"e":0,"o":0}'></div>
+<!-- BUY -->
+<section id="buy" class="buy" data-pose='{"x":0.05,"y":0,"rx":1.1,"ry":-0.8,"rz":0.1,"s":0.95,"e":0,"o":1}'>
+  <div class="buy-card reveal">
+    <div class="eyebrow">Pre-order</div>
+    <h2>RF Buddy</h2>
+    <p class="price">Price <span>coming soon</span></p>
+    <ul class="box"><li>RF Buddy, assembled and flashed</li><li>1000 mAh LiPo</li><li>433 MHz SMA antenna</li><li>USB-C cable</li></ul>
+    <a class="btn" href="#" data-todo="checkout-link">Reserve yours</a>
+    <p class="fine">Use only on frequencies and in ways permitted where you live.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="head reveal"><div class="eyebrow">FAQ</div><h2>Questions.</h2></div>
+  <details><summary>Which frequencies does it cover?</summary><p>The stock module is the 433 MHz variant (E07-433M20S). The CC1101 itself supports other sub-GHz bands, but the RF front end and antenna are matched for 433 MHz.</p></details>
+  <details><summary>How do I update the firmware?</summary><p>Flash <code>firmware-merged.bin</code> over USB-C, or update over Wi-Fi with OTA.</p></details>
+  <details><summary>Can I control it from a computer?</summary><p>Yes. The native USB serial CLI drives every app: tune, receive, record RAW and manage files.</p></details>
+  <details><summary>How long does the battery last?</summary><p>It depends on what you run: receiving with the screen on draws the most. Recharge over USB-C.</p></details>
+</section>
+</main>
+
+<footer><a class="logo" href="#top">RF<span>Buddy</span></a><p>Made for tinkerers. Check your local radio regulations before you transmit.</p></footer>
+
+<script type="module" src="main.js?v=2"></script>
+<script type="module" src="sim-ui.js?v=2"></script>
+</body>
+</html>
