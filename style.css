@@ -161,8 +161,6 @@ main,.foot,.nav{position:relative;z-index:1}
 /* buy: the object returns, the action is the only thing on the screen */
 .buy{min-height:110svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:var(--gap) var(--m) 0}
 .buy-copy{grid-column:1}
-.price{font-size:var(--step-title);margin:16px 0 28px;color:var(--muted)}
-.box{list-style:none;margin-bottom:32px;line-height:1.9}
 .fine{margin-top:22px;font-size:var(--step-small);color:var(--muted)}
 
 /* faq: wide heading, questions indented to the right two thirds */
@@ -243,3 +241,83 @@ main,.foot,.nav{position:relative;z-index:1}
   .wordmark{font-size:23vw;bottom:auto;top:84px}
 }
 @media (max-width:560px){.point-grid{grid-template-columns:1fr}}
+
+/* "got one" links: two large rows, the whole row is the link */
+.have-lead{color:var(--muted);margin-top:20px}
+.have{display:grid;gap:12px;margin-top:40px;max-width:560px}
+.have-row{display:block;padding:24px 28px;background:var(--surface);transition:background-color .2s,transform .2s}
+.have-row b{display:block;font-weight:500;font-size:var(--step-title);letter-spacing:-0.02em}
+.have-row b::after{content:" →";color:var(--accent);transition:margin .2s}
+.have-row span{color:var(--muted)}
+.have-row:hover{background:var(--field);transform:translateX(6px)}
+
+/* ---------- tool pages: flasher and serial console ---------- */
+.tool-page{background:var(--bg)}
+.nav.solid{background:var(--bg)}
+.nav .is-here{opacity:1;color:var(--accent)}
+.nav .btn.is-here{color:var(--on-accent);background:#ff7f3a}
+.tool{padding:128px var(--m) 0}
+.tool-head h1{font-size:var(--step-head);max-width:14ch}
+.tool-head p{color:var(--muted);margin-top:20px;max-width:56ch}
+.tool-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);margin-top:72px;align-items:start}
+.flash-steps h2{font-size:var(--step-title)}
+.steps{list-style:none;margin-top:28px;display:grid;gap:24px}
+.steps b{display:block;font-weight:500;font-size:var(--step-title);letter-spacing:-0.02em}
+.steps li{color:var(--muted)}
+.steps code,.flash-steps code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--ink)} /* taste-skill-ignore: file name */
+.hint{color:var(--muted);margin-top:32px;padding:20px 24px;background:var(--surface)}
+.flash-panel{background:var(--surface);padding:clamp(20px,3vw,40px);display:grid;gap:28px}
+.fp-block{display:grid;gap:14px}
+.fp-block>b{font-weight:500;font-size:var(--step-title);letter-spacing:-0.02em}
+.fp-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.fp-row b{display:block;font-weight:500;font-size:var(--step-title);letter-spacing:-0.02em}
+.fp-row span,.fp-note{color:var(--muted);font-size:var(--step-small)}
+.fp-btn{font:inherit;font-weight:500;padding:13px 22px;border:none;background:var(--field);color:var(--ink);cursor:pointer;transition:background-color .18s,transform .18s}
+.fp-btn:hover:not(:disabled){background:#245762;transform:translateY(-1px)}
+.fp-btn.primary{background:var(--accent);color:var(--on-accent)}
+.fp-btn.primary:hover:not(:disabled){background:#ff7f3a}
+.fp-btn:disabled{opacity:.45;cursor:not-allowed}
+.fp-file{display:block;padding:22px 24px;background:#0b2026;cursor:pointer;transition:background-color .2s}
+.fp-file:hover{background:#0e2a31}
+.fp-file input{position:absolute;opacity:0;width:1px;height:1px}
+.fp-file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.fp-opts{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.fp-opts input#addr{font:inherit;width:9ch;margin-left:8px;padding:8px 10px;border:1px solid #2a5560;background:#0b2026;color:var(--ink)}
+.fp-opts input[aria-invalid=true]{border-color:#ff5d5d}
+.fp-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.fp-check input{accent-color:var(--accent);width:16px;height:16px}
+.fp-progress{height:6px;background:#0b2026}
+.fp-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.fp-status[data-kind=err]{color:#ff9b8a}
+.fp-status[data-kind=ok]{color:#9ff7d6}
+.fp-log,.term-out{font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55;color:#d6e2e3;background:#071a1f;padding:16px 18px;white-space:pre-wrap;overflow:auto} /* taste-skill-ignore: real device output */
+.fp-log{height:180px;margin:0}
+.link-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.link-bar button{font:inherit;border:none;cursor:pointer}
+.link-state{color:var(--muted);margin-left:8px}
+.linked .link-state{color:#9ff7d6}
+.console-grid{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:clamp(24px,3vw,48px);margin-top:56px;align-items:start}
+.mirror{background:var(--surface);padding:28px;display:grid;justify-items:center;gap:18px}
+.mirror-screen{width:100%;background:#050608;padding:18px;border-radius:14px;outline:10px solid var(--accent)}
+.mirror-screen canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated}
+.mirror-bar{width:100%;display:flex;justify-content:space-between;color:var(--muted);font-size:var(--step-small);margin-top:10px}
+.mirror .pad{margin:0}
+.mirror .pad button{color:var(--ink);background:#0b2026}
+.mirror .pad button:hover{background:var(--field)}
+.mirror .pad button.down{background:var(--accent);color:var(--on-accent)}
+.mirror .pad .ok{background:#16181b}
+.mirror-help{color:var(--muted);font-size:var(--step-small);text-align:center}
+.term-panel{background:var(--surface);display:grid}
+.term-out{height:min(60svh,560px);margin:0}
+.term-out .reply{color:#9ff7d6}.term-out .cmd{color:var(--accent)}.term-out .err{color:#ff9b8a}
+.term-in{display:flex}
+.term-in input{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:14px;padding:14px 18px;border:none;background:#0b2026;color:var(--ink);outline:none} /* taste-skill-ignore: command line */
+.term-in input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.term-panel .chips{padding:14px 18px}
+.tool-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:var(--gap) var(--m) 40px;color:var(--muted);font-size:var(--step-small)}
+.tool-foot .logo{margin:0}
+@media (max-width:1000px){
+  .tool-grid,.console-grid{grid-template-columns:1fr}
+  .tool{padding-top:104px}
+}
+.pad [data-key=U]{grid-area:1/2}.pad [data-key=L]{grid-area:2/1}.pad [data-key=R]{grid-area:2/3}.pad [data-key=D]{grid-area:3/2}.pad [data-key=O]{grid-area:2/2}

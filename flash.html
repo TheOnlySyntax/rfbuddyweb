@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash RF Buddy · firmware flasher</title>
+<meta name="description" content="Write RF Buddy firmware to the ESP32-C3 over USB, straight from the browser.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body class="tool-page">
+<header class="nav solid">
+  <a class="logo" href="index.html">RF Buddy</a>
+  <a class="nav-link" href="index.html#try">Simulator</a>
+  <a class="nav-link is-here" href="flash.html" aria-current="page">Flasher</a>
+  <a class="btn" href="console.html">Serial console</a>
+</header>
+
+<main class="tool">
+  <section class="tool-head">
+    <h1>Flash RF Buddy</h1>
+    <p>Write firmware to the ESP32-C3 over USB-C, right from this page. Works in Chrome and Edge on a computer.</p>
+  </section>
+
+  <section class="tool-grid">
+    <div class="flash-steps">
+      <h2>How it goes</h2>
+      <ol class="steps">
+        <li><b>Plug it in.</b> Connect RF Buddy to the computer with a USB-C data cable.</li>
+        <li><b>Pick an image.</b> The official release, or a <code>.bin</code> you built yourself.</li>
+        <li><b>Choose the port.</b> The browser asks which device to use; pick the ESP32-C3 (USB JTAG/serial).</li>
+        <li><b>Wait for the restart.</b> Writing takes about half a minute, then the device reboots into the new firmware.</li>
+      </ol>
+      <p class="hint">If the port does not show up, hold the BOOT button on the SuperMini while you plug the cable in.</p>
+    </div>
+
+    <div class="flash-panel" data-ui>
+      <div class="fp-block">
+        <div class="fp-row">
+          <div><b>Official firmware</b><span>firmware-merged.bin · written at 0x0</span></div>
+          <button class="fp-btn" disabled>Coming soon</button>
+        </div>
+        <p class="fp-note">The release image is not published yet.</p>
+      </div>
+
+      <div class="fp-block">
+        <b>Your own image</b>
+        <label class="fp-file"><input type="file" id="bin" accept=".bin,application/octet-stream"><span id="binname">Choose a .bin file…</span></label>
+        <div class="fp-opts">
+          <label>Address <input id="addr" value="0x0" spellcheck="false" aria-describedby="addrhelp"></label>
+          <label class="fp-check"><input type="checkbox" id="erase"> Erase the whole flash first</label>
+        </div>
+        <p class="fp-note" id="addrhelp">A merged image goes at 0x0. A bare app image goes at 0x10000.</p>
+        <button class="fp-btn primary" id="flashbtn" disabled>Connect and flash</button>
+        <div class="fp-progress" aria-hidden="true"><i id="bar"></i></div>
+        <p class="fp-status" id="status" role="status">Pick a .bin file to start.</p>
+      </div>
+
+      <pre class="fp-log" id="log" aria-label="Flasher log"></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="tool-foot">
+  <a class="logo" href="index.html">RF Buddy</a>
+  <p>Flashing uses the open source esptool-js by Espressif.</p>
+</footer>
+<script type="module" src="flash.js?v=1"></script>
+</body>
+</html>

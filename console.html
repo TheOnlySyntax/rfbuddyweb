@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF Buddy · serial console</title>
+<meta name="description" content="Drive an RF Buddy from the browser over USB: serial commands, joystick and a live mirror of its OLED.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body class="tool-page">
+<header class="nav solid">
+  <a class="logo" href="index.html">RF Buddy</a>
+  <a class="nav-link" href="index.html#try">Simulator</a>
+  <a class="nav-link" href="flash.html">Flasher</a>
+  <a class="btn is-here" href="console.html" aria-current="page">Serial console</a>
+</header>
+
+<main class="tool">
+  <section class="tool-head">
+    <h1>Drive it from here</h1>
+    <p>Connect RF Buddy over USB-C to type commands, move the joystick and watch its screen live. No device on hand? Use the simulator, it runs the same firmware.</p>
+    <div class="link-bar">
+      <button class="btn" id="connect">Connect RF Buddy</button>
+      <button class="btn ghost" id="demo">Use the simulator</button>
+      <button class="btn ghost" id="disconnect" hidden>Disconnect</button>
+      <span class="link-state" id="state" role="status">Not connected</span>
+    </div>
+  </section>
+
+  <section class="console-grid">
+    <div class="mirror" data-ui>
+      <div class="mirror-screen"><canvas id="oled" width="128" height="64" aria-label="Mirror of the RF Buddy OLED"></canvas></div>
+      <div class="mirror-bar">
+        <label class="fp-check"><input type="checkbox" id="live" checked> Live screen</label>
+        <span id="fps">–</span>
+      </div>
+      <div class="pad" aria-label="Joystick">
+        <button data-key="U" aria-label="Up">▲</button>
+        <button data-key="L" aria-label="Left">◀</button>
+        <button data-key="O" class="ok" aria-label="OK, hold for Back">OK</button>
+        <button data-key="R" aria-label="Right">▶</button>
+        <button data-key="D" aria-label="Down">▼</button>
+      </div>
+      <p class="mirror-help">Arrow keys and Enter work too. Hold OK for Back.</p>
+    </div>
+
+    <div class="term-panel" data-ui>
+      <pre class="term-out" id="out" aria-live="polite" aria-label="Serial output"></pre>
+      <form class="term-in" id="form" autocomplete="off">
+        <input id="cmd" placeholder="Type a command, e.g. help" spellcheck="false" aria-label="Command" disabled>
+        <button class="fp-btn" id="send" disabled>Send</button>
+      </form>
+      <div class="chips" id="chips">
+        <button data-cmd="help">help</button><button data-cmd="status">status</button><button data-cmd="open read">open read</button>
+        <button data-cmd="open analyzer">open analyzer</button><button data-cmd="rssi">rssi</button><button data-cmd="list">list</button>
+        <button data-cmd="lastdec">lastdec</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="tool-foot">
+  <a class="logo" href="index.html">RF Buddy</a>
+  <p>Web Serial works in Chrome and Edge on a computer. The connection stays on your machine.</p>
+</footer>
+<script type="module" src="console.js?v=1"></script>
+</body>
+</html>

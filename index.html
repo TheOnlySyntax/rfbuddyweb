@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -24,9 +24,10 @@
 <img id="fallback" src="assets/hero.webp" alt="RF Buddy device" hidden>
 
 <header class="nav">
-  <a class="logo" href="#top">RF Buddy</a>
-  <a class="nav-link" href="#try">Try the firmware</a>
-  <a class="btn" href="#buy">Pre-order</a>
+  <a class="logo" href="index.html">RF Buddy</a>
+  <a class="nav-link" href="#try">Simulator</a>
+  <a class="nav-link" href="flash.html">Flasher</a>
+  <a class="btn" href="console.html">Serial console</a>
 </header>
 
 <main>
@@ -35,7 +36,7 @@
   <div class="hero-copy">
     <p class="claim">The pocket sub‑GHz radio</p>
     <p class="lead">Listen, capture and decode the 433&nbsp;MHz world. A CC1101 radio, an ESP32-C3, an OLED and a battery in a case that fits your pocket.</p>
-    <div class="cta"><a class="btn" href="#buy">Pre-order</a><a class="btn ghost" href="#try">Try the firmware</a></div>
+    <div class="cta"><a class="btn" href="#try">Try the firmware</a><a class="btn ghost" href="console.html">Connect a device</a></div>
   </div>
 </section>
 
@@ -178,13 +179,15 @@
 </section>
 
 <div class="marker-out" data-pose='{"x":0.05,"y":-0.03,"rx":1.1,"ry":-0.8,"rz":0.1,"s":1.1,"e":0,"o":0}'></div>
-<!-- BUY -->
+<!-- HAVE ONE: flash it, drive it -->
 <section id="buy" class="buy" data-pose='{"x":0.055,"y":0,"rx":1.1,"ry":-0.8,"rz":0.1,"s":1.15,"e":0,"o":1}'>
   <div class="buy-copy reveal">
-    <h2>Reserve an RF Buddy</h2>
-    <p class="price">Price announced soon</p>
-    <ul class="box"><li>RF Buddy, assembled and flashed</li><li>1000 mAh LiPo</li><li>433 MHz SMA antenna</li><li>USB-C cable</li></ul>
-    <a class="btn" href="#" data-todo="checkout-link">Reserve yours</a>
+    <h2>Got one on your desk?</h2>
+    <p class="have-lead">Plug it in over USB-C and do both from this browser, nothing to install.</p>
+    <div class="have">
+      <a class="have-row" href="flash.html"><b>Flash the firmware</b><span>Write a firmware image to the ESP32-C3 over USB.</span></a>
+      <a class="have-row" href="console.html"><b>Open the serial console</b><span>Type commands, move the joystick and mirror the OLED live.</span></a>
+    </div>
     <p class="fine">Use only on frequencies and in ways permitted where you live.</p>
   </div>
 </section>
@@ -208,7 +211,7 @@
   <div class="foot-menu">
     <a class="logo" href="#top">RF Buddy</a>
     <nav aria-label="Footer">
-      <a href="#try">Try the firmware</a><a href="#inside">Inside</a><a href="#apps">Apps</a><a href="#specs">Specs</a><a href="#buy">Pre-order</a><a href="#faq">Questions</a>
+      <a href="#try">Try the firmware</a><a href="#inside">Inside</a><a href="#apps">Apps</a><a href="#specs">Specs</a><a href="flash.html">Flasher</a><a href="console.html">Serial console</a><a href="#faq">Questions</a>
     </nav>
     <p class="foot-note">Made for tinkerers. Check your local radio regulations before you transmit.</p>
   </div>
