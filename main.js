@@ -13,7 +13,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // UI tiles in the bento card
 const tiles = document.getElementById('tiles');
-UI.slice(0, 8).forEach((u, i) => {
+if (tiles) UI.slice(0, 8).forEach((u, i) => {
   const im = new Image(); im.src = `assets/ui/${u}.png`; im.alt = u.replace(/-/g, ' ') + ' screen';
   im.style.left = `${(i % 3) * 205}px`; im.style.top = `${Math.floor(i / 3) * 118 - (i % 3) * 22}px`;
   tiles.appendChild(im);
@@ -162,6 +162,8 @@ function poseAt(y) {
 
 const cur = { x: 0, y: 0, rx: 1.2, ry: -0.5, rz: 0, s: 1, e: 0, o: 1 };
 const mouse = { x: 0, y: 0 };
+const navEl = document.querySelector('.nav');
+addEventListener('scroll', () => navEl && navEl.classList.toggle('solid', scrollY > innerHeight * 0.85), { passive: true });
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
 
 // inside tags appear with the explode amount
@@ -172,11 +174,13 @@ let uiIdx = 0, lastSwap = 0, manual = 0;
 const list = [...document.querySelectorAll('#applist li')];
 function setUI(name) {
   if (uiTex[name]) screenMat.map = uiTex[name];
-  list.forEach(li => li.classList.toggle('on', li.dataset.ui === name));
+  const now = document.getElementById('appnow'); const li = list.find(l => l.dataset.app === name);
+  if (now && li) now.textContent = li.firstChild.textContent.trim();
+  list.forEach(li => li.classList.toggle('on', li.dataset.app === name));
 }
 list.forEach(li => {
-  li.addEventListener('mouseenter', () => { manual = performance.now(); setUI(li.dataset.ui); });
-  li.addEventListener('click', () => { manual = performance.now(); setUI(li.dataset.ui); });
+  li.addEventListener('mouseenter', () => { manual = performance.now(); setUI(li.dataset.app); });
+  li.addEventListener('click', () => { manual = performance.now(); setUI(li.dataset.app); });
 });
 
 function resize() {

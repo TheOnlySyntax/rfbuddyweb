@@ -29,7 +29,7 @@ function init() {
   }
 
   function log(el, text, cls) {
-    const line = document.createElement('div'); if (cls) line.className = cls; line.textContent = text;
+    const line = document.createElement('span'); if (cls) line.className = cls; line.textContent = text;
     el.appendChild(line); while (el.childNodes.length > 200) el.removeChild(el.firstChild); el.scrollTop = el.scrollHeight;
   }
 
