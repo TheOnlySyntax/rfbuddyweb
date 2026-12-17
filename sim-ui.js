@@ -1,5 +1,6 @@
 // RF Buddy firmware simulator front-end: OLED canvas, joystick, air log, serial CLI.
 // Back = hold OK (>= 700 ms), exactly like on the device.
+const BUILD = '?v=2'; // bump with every simulator build so js, wasm and data stay in step
 const KEYS = { up: 0, down: 1, left: 2, right: 3, ok: 4 };
 const root = document.getElementById('sim');
 if (root) init();
@@ -37,12 +38,12 @@ function init() {
     if (started) return; started = true;
     status.textContent = 'Booting firmware…';
     const script = document.createElement('script');
-    script.src = 'sim/rfbuddy_sim.js';
+    script.src = 'sim/rfbuddy_sim.js' + BUILD;
     script.onload = async () => {
       let serialBuf = '';
       try {
         mod = await window.RFBuddySim({
-          locateFile: f => 'sim/' + f,
+          locateFile: f => 'sim/' + f + BUILD,
           onFrame: ptr => drawFrame(ptr),
           onSerial: s => {
             serialBuf += s; let k;

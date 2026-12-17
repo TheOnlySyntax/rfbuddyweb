@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -45,7 +45,7 @@
 <section id="try" class="try" data-pose='{"x":0.05,"y":0.05,"rx":1.2,"ry":-0.55,"rz":0.14,"s":1.2,"e":0,"o":0}'>
   <div class="try-head reveal">
     <h2>Try the real firmware</h2>
-    <p class="sub">This is the actual RF Buddy firmware compiled to WebAssembly. The radio is simulated: recordings of real remotes, weather stations and tire sensors play over the air, and the firmware's own decoders pick them up.</p>
+    <p class="sub">This is the actual RF Buddy firmware compiled to WebAssembly. The radio is simulated: recordings of real remotes, weather stations and tire sensors play over the air, and the firmware's own decoders pick them up. Send a message in Sub-GHz Chat and a demo peer answers, then open Passport to see the XP.</p>
   </div>
   <div id="sim" class="sim">
     <div class="sim-device" data-ui>
@@ -70,7 +70,7 @@
       <div class="panel" data-ui><div class="ph">Serial CLI <i>115200</i></div>
         <pre id="term" class="log term"></pre>
         <input id="termin" class="termin" placeholder="type a command, e.g. help" autocomplete="off" spellcheck="false" aria-label="Serial command">
-        <div class="chips"><button data-cmd="help">help</button><button data-cmd="status">status</button><button data-cmd="open read">open read</button><button data-cmd="open analyzer">open analyzer</button><button data-cmd="list">list</button></div>
+        <div class="chips"><button data-cmd="help">help</button><button data-cmd="status">status</button><button data-cmd="open read">open read</button><button data-cmd="open analyzer">open analyzer</button><button data-cmd="open passport">open passport</button><button data-cmd="open chat">open chat</button><button data-cmd="list">list</button></div>
       </div>
     </div>
   </div>
@@ -111,18 +111,52 @@
       <li data-app="receiver">Read <i>decoded signals</i></li>
       <li data-app="read-raw">Read RAW <i>record and save .sub</i></li>
       <li data-app="frequency-analyzer">Frequency Analyzer <i>find the channel</i></li>
+      <li data-app="spectrum">Spectrum <i>sweep the band</i></li>
       <li data-app="signal-hunter">Signal Hunter <i>auto-capture on RSSI</i></li>
       <li data-app="weather-station">Weather Station <i>sensor readings</i></li>
       <li data-app="tpms-sensors">TPMS <i>tire pressure sensors</i></li>
       <li data-app="pocsag-pager">POCSAG <i>pager inbox</i></li>
       <li data-app="sub-ghz-chat">Sub-GHz Chat <i>device to device</i></li>
       <li data-app="wifi-recon">Wi-Fi Recon <i>nearby networks</i></li>
-      <li data-app="ble-scanner">BLE Scanner <i>advertisements</i></li>
+      <li data-app="passport">Passport <i>Buddy, level and XP</i></li>
     </ul>
   </div>
   <p class="obj-cap reveal" aria-live="polite">On the screen now: <b id="appnow">Read</b></p>
 </section>
 <div class="marker-out" data-pose='{"x":0.06,"y":0.06,"rx":1.5,"ry":-0.18,"rz":0.03,"s":1.2,"e":0,"o":0}'></div>
+
+<!-- NEW IN THE FIRMWARE: Passport, background chat, spectrum, tools -->
+<section id="new" class="news">
+  <div class="news-lead">
+    <figure class="screen reveal"><img src="assets/ui/passport.png" width="384" height="192" alt="Passport screen: Buddy the antenna robot, mood Happy, 14 of 50 XP" loading="lazy"></figure>
+    <div class="news-copy reveal">
+      <h2>Meet Buddy</h2>
+      <p>Passport gives your device a mascot, a level and a rank. Buddy earns XP when you use the radio, and everything is kept when you switch it off.</p>
+      <ul class="xp">
+        <li>New pager message <b>+100 XP</b></li>
+        <li>New tire sensor <b>+75 XP</b></li>
+        <li>New weather sensor <b>+50 XP</b></li>
+        <li>Signal saved in Read <b>+15 XP</b></li>
+        <li>Chat message sent <b>+10 XP</b></li>
+        <li>New signal decoded <b>+5 XP</b></li>
+        <li>Chat message received <b>+2 XP</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="news-row">
+    <figure class="screen reveal"><img src="assets/ui/passport-stats.png" width="384" height="192" alt="Passport stats: messages, signals, uptime and total XP with the rank Rookie" loading="lazy"><figcaption><b>Passport stats</b>Press OK for messages, signals, uptime and total XP. Ranks run from Rookie to Legend.</figcaption></figure>
+    <figure class="screen reveal"><img src="assets/ui/chat-background.png" width="384" height="192" alt="Leave chat dialog with Run in Background and Exit and Stop" loading="lazy"><figcaption><b>Chat in the background</b>Keep listening for messages while you browse the menus. Opening another radio app stops it.</figcaption></figure>
+    <figure class="screen reveal"><img src="assets/ui/spectrum.png" width="384" height="192" alt="Spectrum screen sweeping from 422 to 445 MHz" loading="lazy"><figcaption><b>Spectrum</b>Sweep signal strength channel by channel, with five widths from wide to precise.</figcaption></figure>
+  </div>
+  <ul class="point-grid">
+    <li class="reveal"><b>Fox Hunt</b>Find a transmitter with a signal graph, a trend arrow and a reference level.</li>
+    <li class="reveal"><b>Protocol Lab</b>Compare several presses of one remote and see which bits change.</li>
+    <li class="reveal"><b>APRS TX</b>Send AX.25 packets at 1200 or 9600 baud with your own callsign.</li>
+    <li class="reveal"><b>MeterHunt</b>Experimental: lists wireless M-Bus meters at 868 MHz. Needs a matching radio and antenna.</li>
+    <li class="reveal"><b>Proximity</b>A simple strength meter that shows when you get closer.</li>
+    <li class="reveal"><b>FM Radio</b>Listen, talk and walkie mode. Only on M5Stick boards with a speaker and a microphone.</li>
+  </ul>
+</section>
 
 <!-- FEATURES: shape-marked small points -->
 <section id="features" class="points field-light">
@@ -192,6 +226,7 @@
   </div>
 </section>
 
+<div class="marker-out" data-pose='{"x":0.055,"y":0.05,"rx":1.1,"ry":-0.8,"rz":0.1,"s":1.1,"e":0,"o":0}'></div>
 <!-- FAQ -->
 <section id="faq" class="faq">
   <h2 class="reveal">Questions people ask first</h2>
@@ -200,6 +235,9 @@
     <details><summary>Does it need a phone or a laptop?</summary><p>No. Every app runs on the device and is driven by the joystick. A computer is optional, for the serial console.</p></details>
     <details><summary>How do I update the firmware?</summary><p>Flash <code>firmware-merged.bin</code> over USB-C, or update over Wi-Fi with OTA.</p></details>
     <details><summary>Can I control it from a computer?</summary><p>Yes. The native USB serial console drives every app: tune, receive, record RAW and manage files.</p></details>
+    <details><summary>What is Passport?</summary><p>A profile for your device, in Settings → Passport. Buddy the mascot reacts to what you do and gains XP for decoded signals, saved files and chat messages. Recent repeats of the same signal do not count.</p></details>
+    <details><summary>Does chat work while I do something else?</summary><p>Yes, in the menus. Hold OK in a chat and choose Run in Background. There is only one radio, so opening another radio app stops the chat.</p></details>
+    <details><summary>Can it be used as a walkie-talkie?</summary><p>Only on M5Stick boards, which have a speaker and a microphone. FM Radio is not part of the firmware for OLED boards.</p></details>
     <details><summary>Can I print my own case?</summary><p>Yes. The lid, bottom shell and joystick cap print in PETG without supports and snap together with no screws.</p></details>
     <details><summary>How long does the battery last?</summary><p>It depends on what you run: receiving with the screen on draws the most. Recharge over USB-C.</p></details>
   </div>
@@ -211,13 +249,13 @@
   <div class="foot-menu">
     <a class="logo" href="#top">RF Buddy</a>
     <nav aria-label="Footer">
-      <a href="#try">Try the firmware</a><a href="#inside">Inside</a><a href="#apps">Apps</a><a href="#specs">Specs</a><a href="flash.html">Flasher</a><a href="console.html">Serial console</a><a href="#faq">Questions</a>
+      <a href="#try">Try the firmware</a><a href="#inside">Inside</a><a href="#apps">Apps</a><a href="#new">New</a><a href="#specs">Specs</a><a href="flash.html">Flasher</a><a href="console.html">Serial console</a><a href="#faq">Questions</a>
     </nav>
     <p class="foot-note">Made for tinkerers. Check your local radio regulations before you transmit.</p>
   </div>
 </footer>
 
-<script type="module" src="main.js?v=4"></script>
-<script type="module" src="sim-ui.js?v=4"></script>
+<script type="module" src="main.js?v=5"></script>
+<script type="module" src="sim-ui.js?v=5"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const UI = ['receiver', 'frequency-analyzer', 'read-raw', 'signal-hunter', 'weather-station',
-  'tpms-sensors', 'pocsag-pager', 'sub-ghz-chat', 'wifi-recon', 'ble-scanner'];
+const UI = ['receiver', 'passport', 'frequency-analyzer', 'spectrum', 'read-raw', 'signal-hunter', 'weather-station',
+  'tpms-sensors', 'pocsag-pager', 'sub-ghz-chat', 'wifi-recon'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- page bits (no WebGL needed) ---------------- */

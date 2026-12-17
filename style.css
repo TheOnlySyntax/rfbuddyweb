@@ -321,3 +321,16 @@ main,.foot,.nav{position:relative;z-index:1}
   .tool{padding-top:104px}
 }
 .pad [data-key=U]{grid-area:1/2}.pad [data-key=L]{grid-area:2/1}.pad [data-key=R]{grid-area:2/3}.pad [data-key=D]{grid-area:3/2}.pad [data-key=O]{grid-area:2/2}
+
+/* new in the firmware: real OLED captures, pixels kept sharp */
+.news{padding:var(--gap) var(--m) 0}
+.news-lead{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);align-items:center}
+.news-copy p{color:var(--muted);margin-top:20px}
+.screen img{width:100%;height:auto;image-rendering:pixelated;background:#101a17;border:clamp(10px,1.4vw,20px) solid #101a17;border-radius:12px}
+.screen figcaption{margin-top:16px;color:var(--muted);font-size:var(--step-small)}
+.screen figcaption b{display:block;font-weight:500;font-size:var(--step-body);color:var(--ink);margin-bottom:4px}
+.xp{list-style:none;margin-top:28px}
+.xp li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.xp b{font-weight:500;color:var(--accent);white-space:nowrap}
+.news-row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
+@media (max-width:1000px){.news-lead,.news-row{grid-template-columns:1fr}}
